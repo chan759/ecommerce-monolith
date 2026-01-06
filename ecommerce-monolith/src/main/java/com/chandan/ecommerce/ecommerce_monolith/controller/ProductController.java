@@ -1,5 +1,6 @@
 package com.chandan.ecommerce.ecommerce_monolith.controller;
 
+import com.chandan.ecommerce.ecommerce_monolith.dto.ProductDto;
 import com.chandan.ecommerce.ecommerce_monolith.entity.Product;
 import com.chandan.ecommerce.ecommerce_monolith.repository.ProductRepository;
 import com.chandan.ecommerce.ecommerce_monolith.service.ProductService;
@@ -11,20 +12,20 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/products")
+@RequestMapping("api/v1/products")
 public class ProductController {
     @Autowired
     private ProductService productService;
 
     @GetMapping
-    public List<Product> getAllProducts(){
+    public List<ProductDto> getAllProducts(){
         return productService.getAllProducts();
 
     }
 
     @PostMapping
-    public ResponseEntity<Product> createProduct(@Valid @RequestBody Product product){
-        Product savedProduct = productService.createProduct(product);
+    public ResponseEntity<ProductDto> createProduct(@Valid @RequestBody ProductDto productDto){
+        ProductDto savedProduct = productService.createProduct(productDto);
         return ResponseEntity.ok(savedProduct);
     }
 }

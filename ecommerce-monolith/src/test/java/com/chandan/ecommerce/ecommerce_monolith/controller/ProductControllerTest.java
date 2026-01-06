@@ -1,5 +1,6 @@
 package com.chandan.ecommerce.ecommerce_monolith.controller;
 
+import com.chandan.ecommerce.ecommerce_monolith.dto.ProductDto;
 import com.chandan.ecommerce.ecommerce_monolith.entity.Product;
 import com.chandan.ecommerce.ecommerce_monolith.service.ProductService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,7 +33,7 @@ public class ProductControllerTest {
     @MockitoBean
     private ProductService productService;
 
-    private Product sampleProduct;
+    private ProductDto sampleProduct;
 
     @BeforeEach
     void setUp(){
@@ -42,7 +43,7 @@ public class ProductControllerTest {
     @Test
     void getAllProducts_ShouldReturnJsonList() throws Exception{
         //arrange
-        List<Product> products = Arrays.asList(sampleProduct);
+        List<ProductDto> products = Arrays.asList(sampleProduct);
         when(productService.getAllProducts()).thenReturn(products);
 
         //act & assert
@@ -56,7 +57,7 @@ public class ProductControllerTest {
     @Test
     void createProduct_WithValidData_ShouldReturnCreated() throws Exception{
         sampleProduct.setId(1L);
-        when(productService.createProduct(any(Product.class))).thenReturn(sampleProduct);
+        when(productService.createProduct(any(ProductDto.class))).thenReturn(sampleProduct);
 
         mockMvc.perform(post("/products")
                 .contentType(MediaType.APPLICATION_JSON)

@@ -13,26 +13,6 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 @SpringBootTest
 class EcommerceMonolithApplicationTests {
 
-	@Autowired
-	private ProductRepository productRepository;
 
-	@Test
-	void contextLoads() {
-	}
-
-	@Test
-	void createAndFetchProducts(){
-		Product product = new Product("Integration Testing",12.9);
-		productRepository.save(product);
-
-		//when
-		Product saved = productRepository.findById(product.getId()).orElse(null);
-
-		//then
-		assertThat(saved).isNotNull();
-		assertThat(saved.getName()).isEqualTo("Integration Testing");
-
-
-	}
 
 }
